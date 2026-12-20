@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SOFTWARE_APP_LD } from "@/lib/seo";
 import { startCheckoutFromForm } from "@/app/app/billing/actions";
 
 /**
@@ -6,7 +7,7 @@ import { startCheckoutFromForm } from "@/app/app/billing/actions";
  * the landing. Tiers, Stripe checkout wiring and the free-vs-paid CTA split
  * are unchanged; only the presentation moved onto the `.lp` theme.
  */
-import { OG_BASE, SOFTWARE_APP_LD } from "@/lib/seo";
+import { OG_BASE } from "@/lib/seo";
 export const metadata = {
   title: "Pricing — Pilot Logbook HQ",
   description:

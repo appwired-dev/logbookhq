@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image, { type StaticImageData } from "next/image";
 import CursorGlow from "./CursorGlow";
+import { SOFTWARE_APP_LD } from "@/lib/seo";
 import RouteGlobe from "@/components/marketing/RouteGlobe";
 import dashboardShot from "@/public/marketing/dashboard.png";
 import limitsShot from "@/public/marketing/limits.png";
@@ -16,7 +17,7 @@ import transferShot from "@/public/marketing/transfer.png";
  * globals.css under `.lp` (self-contained dark theme; the app behind the login
  * stays light). Everything is visible at rest — only the hero rises on load.
  */
-import { OG_BASE, SOFTWARE_APP_LD } from "@/lib/seo";
+import { OG_BASE } from "@/lib/seo";
 export const metadata = {
   title: "Multi-Regime Pilot Logbook — Pilot Logbook HQ",
   description:
