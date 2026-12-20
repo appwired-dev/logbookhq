@@ -1,23 +1,12 @@
 import type { Metadata } from "next";
 import { RelatedLinks, MarketingShell, PageHero, Article, CompareTable, Faq, CtaBand, Yes, ReconcileVisual, Breadcrumb } from "@/components/marketing/kit";
+import { pageMetadata } from "@/lib/seo-pages";
 
 // Pure static content — no per-request data. Prerender at build so these
 // SEO pages are served from the CDN (instant TTFB, no serverless cost).
-import { OG_BASE } from "@/lib/seo";
 export const dynamic = "force-static";
 
-export const metadata: Metadata = {
-  title: "LogTen Pro alternative — web-based and multi-regime",
-  description:
-    "A LogTen Pro alternative that runs in any browser, not just on Apple: multi-authority currency built in, regulator-layout exports, and a $249 lifetime option instead of a subscription.",
-  alternates: { canonical: "/logten-pro-alternative" },
-  openGraph: {
-    ...OG_BASE,
-    title: "LogTen Pro alternative — web-based and multi-regime",
-    description: "Runs in any browser, not just on Apple: multi-authority currency built in, regulator-layout exports, and a $249 lifetime option instead of a subscription.",
-    url: "/logten-pro-alternative",
-  },
-};
+export const metadata: Metadata = pageMetadata("/logten-pro-alternative");
 
 export default function LogTenAlternativePage() {
   return (

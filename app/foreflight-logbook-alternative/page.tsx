@@ -1,23 +1,12 @@
 import type { Metadata } from "next";
 import { RelatedLinks, MarketingShell, PageHero, Article, CompareTable, Faq, CtaBand, Yes, ReconcileVisual, Breadcrumb } from "@/components/marketing/kit";
+import { pageMetadata } from "@/lib/seo-pages";
 
 // Pure static content — no per-request data. Prerender at build so these
 // SEO pages are served from the CDN (instant TTFB, no serverless cost).
-import { OG_BASE } from "@/lib/seo";
 export const dynamic = "force-static";
 
-export const metadata: Metadata = {
-  title: "ForeFlight logbook alternative for multi-authority pilots",
-  description:
-    "A ForeFlight logbook alternative for multi-authority pilots: one logbook on every device, currency under whichever regulator you fly, and your ForeFlight export read in a minute.",
-  alternates: { canonical: "/foreflight-logbook-alternative" },
-  openGraph: {
-    ...OG_BASE,
-    title: "ForeFlight logbook alternative for multi-authority pilots",
-    description: "One logbook on every device, currency under whichever regulator you fly, and your ForeFlight export read in a minute.",
-    url: "/foreflight-logbook-alternative",
-  },
-};
+export const metadata: Metadata = pageMetadata("/foreflight-logbook-alternative");
 
 export default function ForeFlightAlternativePage() {
   return (

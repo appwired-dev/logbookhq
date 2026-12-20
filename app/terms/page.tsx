@@ -1,10 +1,8 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { pageMetadata } from "@/lib/seo-pages";
 
-export const metadata = {
-  title: "Terms of Service — Pilot Logbook HQ",
-  description: "Terms governing your use of Pilot Logbook HQ.",
-  alternates: { canonical: "/terms" },
-};
+export const metadata: Metadata = pageMetadata("/terms");
 
 export const dynamic = "force-static";
 

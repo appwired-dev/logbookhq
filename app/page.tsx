@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image, { type StaticImageData } from "next/image";
 import CursorGlow from "./CursorGlow";
@@ -6,6 +7,7 @@ import dashboardShot from "@/public/marketing/dashboard.png";
 import limitsShot from "@/public/marketing/limits.png";
 import sankeyShot from "@/public/marketing/sankey.png";
 import transferShot from "@/public/marketing/transfer.png";
+import { pageMetadata } from "@/lib/seo-pages";
 
 /**
  * Marketing landing page — instrument-panel dark.
@@ -16,19 +18,7 @@ import transferShot from "@/public/marketing/transfer.png";
  * globals.css under `.lp` (self-contained dark theme; the app behind the login
  * stays light). Everything is visible at rest — only the hero rises on load.
  */
-import { OG_BASE } from "@/lib/seo";
-export const metadata = {
-  title: "Multi-Regime Pilot Logbook — Pilot Logbook HQ",
-  description:
-    "Import your pilot logbook from any layout or language, track currency under every authority you fly, and see your whole career at a glance.",
-  openGraph: {
-    ...OG_BASE,
-    title: "Multi-Regime Pilot Logbook — Pilot Logbook HQ",
-    description:
-      "One logbook that tracks currency and limits under every authority you fly. Import from any layout. Free up to 100 flights.",
-    url: "/",
-  },
-};
+export const metadata: Metadata = pageMetadata("/");
 
 export const dynamic = "force-static";
 

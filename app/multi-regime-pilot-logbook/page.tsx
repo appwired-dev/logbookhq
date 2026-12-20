@@ -1,30 +1,19 @@
 import type { Metadata } from "next";
 import { RelatedLinks, MarketingShell, PageHero, Article, Faq, CtaBand, ReconcileVisual, Breadcrumb } from "@/components/marketing/kit";
+import { pageMetadata } from "@/lib/seo-pages";
 
 // Pure static content — no per-request data. Prerender at build so these
 // SEO pages are served from the CDN (instant TTFB, no serverless cost).
-import { OG_BASE } from "@/lib/seo";
 export const dynamic = "force-static";
 
-export const metadata: Metadata = {
-  title: "Multi-regime pilot logbook — one logbook, every authority",
-  description:
-    "Fly under more than one aviation authority? Keep one logbook that tracks currency and flight-time limits under Transport Canada, EASA, FAA, UK CAA and more — instead of a spreadsheet per regulator.",
-  alternates: { canonical: "/multi-regime-pilot-logbook" },
-  openGraph: {
-    ...OG_BASE,
-    title: "Multi-regime pilot logbook — one logbook, every authority",
-    description: "Fly under more than one aviation authority? Keep one logbook that tracks currency and flight-time limits under Transport Canada, EASA, FAA, UK CAA and more — instead of a spreadsheet per regulator.",
-    url: "/multi-regime-pilot-logbook",
-  },
-};
+export const metadata: Metadata = pageMetadata("/multi-regime-pilot-logbook");
 
 export default function MultiRegimePage() {
   return (
     <MarketingShell>
       <Breadcrumb name="Multi-regime pilot logbook" path="/multi-regime-pilot-logbook" />
       <PageHero
-        eyebrow="For pilots who fly under more than one authority"
+        eyebrow="Multi-regime pilot logbook"
         title={<>One logbook.<br />Every authority.</>}
         visual={<ReconcileVisual />}
         lede={
@@ -142,6 +131,9 @@ export default function MultiRegimePage() {
           { href: "/transport-canada-pilot-logbook", label: "Transport Canada logbook" },
           { href: "/uk-caa-pilot-logbook", label: "UK CAA pilot logbook" },
           { href: "/icao-pilot-logbook", label: "ICAO pilot logbook" },
+          { href: "/foreflight-logbook-alternative", label: "ForeFlight logbook alternative" },
+          { href: "/logten-pro-alternative", label: "LogTen Pro alternative" },
+          { href: "/myflightbook-alternative", label: "MyFlightbook alternative" },
         ]}
       />
 

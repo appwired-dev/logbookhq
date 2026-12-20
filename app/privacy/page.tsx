@@ -1,11 +1,9 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import StatsOptOut from "@/components/StatsOptOut";
+import { pageMetadata } from "@/lib/seo-pages";
 
-export const metadata = {
-  title: "Privacy Policy — Pilot Logbook HQ",
-  description: "How Pilot Logbook HQ collects, uses, and protects your information.",
-  alternates: { canonical: "/privacy" },
-};
+export const metadata: Metadata = pageMetadata("/privacy");
 
 export const dynamic = "force-static";
 
