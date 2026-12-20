@@ -6,7 +6,7 @@ import { startCheckoutFromForm } from "@/app/app/billing/actions";
  * the landing. Tiers, Stripe checkout wiring and the free-vs-paid CTA split
  * are unchanged; only the presentation moved onto the `.lp` theme.
  */
-import { OG_BASE } from "@/lib/seo";
+import { OG_BASE, SOFTWARE_APP_LD } from "@/lib/seo";
 export const metadata = {
   title: "Pricing — Pilot Logbook HQ",
   description:
@@ -26,22 +26,7 @@ export const dynamic = "force-static";
 const PRICING_LD = {
   "@context": "https://schema.org",
   "@graph": [
-    {
-      "@type": ["SoftwareApplication", "WebApplication"],
-      name: "Pilot Logbook HQ",
-      applicationCategory: "BusinessApplication",
-      operatingSystem: "Web",
-      url: "https://pilotlogbookhq.com",
-      publisher: { "@id": "https://pilotlogbookhq.com/#org" },
-      offers: {
-        "@type": "AggregateOffer",
-        priceCurrency: "CAD",
-        lowPrice: "0",
-        highPrice: "249",
-        offerCount: 4,
-        url: "https://pilotlogbookhq.com/signup",
-      },
-    },
+    SOFTWARE_APP_LD,
     {
       "@type": "BreadcrumbList",
       itemListElement: [

@@ -24,6 +24,7 @@
     "load:airports": "tsx scripts/load-airports.ts",
     "test:airports": "tsx scripts/airports.test.ts",
     "test:stats": "tsx scripts/site-stats.test.ts",
+    "test:schema": "tsx scripts/structured-data.test.ts",
     "test:admin-i18n": "tsx scripts/admin-i18n.test.ts",
     "test:pins": "tsx scripts/admin-traffic-pins.test.ts",
     "test:country": "tsx scripts/country-features.test.ts",
