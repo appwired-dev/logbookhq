@@ -54,10 +54,12 @@ export default function LoggingPicTimeGuide() {
 
       <h2>Where the FAA differs</h2>
       <p>
-        US rules separate <em>logging</em> PIC time from <em>acting</em> as PIC. Under 14 CFR 61.51(e), a sport,
+        US rules separate <em>logging</em> PIC time from <em>acting</em> as PIC. Under 14 CFR 61.51(e)(1), a sport,
         recreational, private, commercial or airline transport pilot may log PIC time while the sole
-        manipulator of the controls of an aircraft they are rated for, even if someone else is responsible for
-        the flight. Student pilots and instructors have their own conditions in the same paragraph.
+        manipulator of the controls of an aircraft they are rated for, or have sport pilot privileges for (there
+        is an exception for time logged under 61.159(c)). That ground does not require you to be the pilot
+        responsible for the flight. The same paragraph gives other grounds, including being the sole occupant,
+        and sets separate conditions for student pilots and flight instructors.
       </p>
       <p>
         So the same flight can be PIC under one rule and not under the other. If you hold both certificates,

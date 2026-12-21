@@ -201,18 +201,8 @@ export function CompareTable({ them, rows }: { them: string; rows: [string, Reac
 }
 
 export function Faq({ items }: { items: { q: string; a: string }[] }) {
-  const ld = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: items.map((it) => ({
-      "@type": "Question",
-      name: it.q,
-      acceptedAnswer: { "@type": "Answer", text: it.a },
-    })),
-  };
   return (
     <section className="mx-auto max-w-3xl px-5 py-8">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <h2 style={{ fontFamily: "var(--lp-display)", fontWeight: 700, color: "var(--lp-ink)", fontSize: "clamp(22px,3vw,29px)", letterSpacing: "0.01em" }}>
         Common questions
       </h2>

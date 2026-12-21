@@ -52,7 +52,7 @@ export default function TransportCanadaRequirementsGuide() {
         <li>Date, type, registration, crew role, day and night time and flight time each have a field.</li>
         <li>Departure, arrival and intermediate stops go in the route field, for example CYVR-CYYJ-CYVR.</li>
         <li><strong>There is no VFR/IFR field.</strong> Write it in the remarks. Instrument time and approaches are recorded separately and are not the same thing.</li>
-        <li>PDF export in a Transport Canada column layout is part of the paid plans. It has no VFR/IFR column, so check the printout against what you need. CSV export is free and includes remarks.</li>
+        <li>PDF export in a Transport Canada column layout is part of the paid plans. It has no VFR/IFR or FO (co-pilot) time column, so check the printout against what you need. CSV export is free and includes remarks.</li>
       </ul>
       <p>
         More on how the app handles Canadian currency and limits is on the{" "}
