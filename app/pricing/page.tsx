@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SOFTWARE_APP_LD } from "@/lib/seo";
 import { startCheckoutFromForm } from "@/app/app/billing/actions";
 import { pageMetadata } from "@/lib/seo-pages";
 
@@ -15,22 +16,7 @@ export const dynamic = "force-static";
 const PRICING_LD = {
   "@context": "https://schema.org",
   "@graph": [
-    {
-      "@type": ["SoftwareApplication", "WebApplication"],
-      name: "Pilot Logbook HQ",
-      applicationCategory: "BusinessApplication",
-      operatingSystem: "Web",
-      url: "https://pilotlogbookhq.com",
-      publisher: { "@id": "https://pilotlogbookhq.com/#org" },
-      offers: {
-        "@type": "AggregateOffer",
-        priceCurrency: "CAD",
-        lowPrice: "0",
-        highPrice: "249",
-        offerCount: 4,
-        url: "https://pilotlogbookhq.com/signup",
-      },
-    },
+    SOFTWARE_APP_LD,
     {
       "@type": "BreadcrumbList",
       itemListElement: [

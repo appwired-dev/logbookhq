@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image, { type StaticImageData } from "next/image";
 import CursorGlow from "./CursorGlow";
+import { SOFTWARE_APP_LD } from "@/lib/seo";
 import RouteGlobe from "@/components/marketing/RouteGlobe";
 import dashboardShot from "@/public/marketing/dashboard.png";
 import limitsShot from "@/public/marketing/limits.png";
@@ -24,31 +25,11 @@ export const dynamic = "force-static";
 
 const FORMATS = ["Apple Numbers", "Excel", "ForeFlight", "LogTen", "MyFlightbook", "CSV"];
 
-// Structured data (schema.org) — helps Google understand this is a product and
-// its publisher. Only truthful facts: the free tier (price 0); no fabricated
-// ratings; paid prices shown as a truthful AggregateOffer (CAD 0-249).
+// Structured data (schema.org): the shared SoftwareApplication entity with its
+// real plans (lib/seo.ts). Organization + WebSite come from the root layout.
 const STRUCTURED_DATA = {
   "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "SoftwareApplication",
-      name: "Pilot Logbook HQ",
-      url: "https://pilotlogbookhq.com",
-      applicationCategory: "BusinessApplication",
-      operatingSystem: "Web",
-      description:
-        "Import your pilot logbook from any layout or language, track currency under every aviation authority you fly, and see your whole career at a glance.",
-      publisher: { "@id": "https://pilotlogbookhq.com/#org" },
-      offers: {
-        "@type": "AggregateOffer",
-        priceCurrency: "CAD",
-        lowPrice: "0",
-        highPrice: "249",
-        offerCount: 4,
-        url: "https://pilotlogbookhq.com/signup",
-      },
-    },
-  ],
+  "@graph": [SOFTWARE_APP_LD],
 };
 
 export default function LandingPage() {
