@@ -12,6 +12,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { SEO_PAGES, pageMetadata } from "../lib/seo-pages";
+import { GUIDES } from "../lib/guides";
 import { PUBLIC_PAGES } from "../lib/site-stats-core";
 import sitemap from "../app/sitemap";
 
@@ -114,6 +115,32 @@ test("the multi-regime hub links to every other landing page", () => {
   const related = /<RelatedLinks[\s\S]*?\/>/.exec(src)?.[0] ?? "";
   const missing = landing.filter((p) => p.path !== "/multi-regime-pilot-logbook" && !related.includes(`href: "${p.path}"`)).map((p) => p.path);
   assert.deepEqual(missing, []);
+});
+
+const guides = Object.values(GUIDES);
+
+test("each guide is registered, its H1 carries the phrase, and it links to signup and a landing page", () => {
+  for (const g of guides) {
+    const page = SEO_PAGES.find((p) => p.path === g.path);
+    assert.ok(page, `${g.path} not in SEO_PAGES`);
+    assert.ok(has(g.heading, page.phrase ?? ""), `${g.path} H1`);
+    const src = pageSource(g.path);
+    assert.ok(src.includes('href="/signup"'), `${g.path} signup link`);
+    assert.ok(landing.some((l) => src.includes(`href="${l.path}"`)), `${g.path} landing link`);
+  }
+});
+
+test("each landing page links to one guide, and every guide has a landing page", () => {
+  const used = landing.map((p) => {
+    const ids = [...pageSource(p.path).matchAll(/<GuideLink id="(\w+)"/g)].map((m) => m[1]);
+    assert.equal(ids.length, 1, p.path);
+    return ids[0];
+  });
+  assert.deepEqual([...new Set(used)].sort(), Object.keys(GUIDES).sort());
+});
+
+test("homepage links to the guides index", () => {
+  assert.ok(pageSource("/").includes('href="/guides"'));
 });
 
 console.log(`\n${passed + failed} test(s) — ${passed} passed, ${failed} failed`);

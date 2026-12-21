@@ -57,7 +57,8 @@ export function MarketingShell({ children }: { children: ReactNode }) {
           </nav>
           <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs" style={{ color: "var(--lp-ink-3)" }}>
             <span>&copy; Pilot Logbook HQ &middot; a multi-regime pilot logbook</span>
-            <nav className="flex items-center gap-3 sm:gap-4">
+            <nav className="flex flex-wrap justify-center items-center gap-x-3 sm:gap-x-4">
+              <Link className="lp-link inline-flex items-center min-h-[44px]" href="/guides">Guides</Link>
               <Link className="lp-link inline-flex items-center min-h-[44px]" href="/pricing">Pricing</Link>
               <Link className="lp-link inline-flex items-center min-h-[44px]" href="/terms">Terms</Link>
               <Link className="lp-link inline-flex items-center min-h-[44px]" href="/privacy">Privacy</Link>
