@@ -1,23 +1,12 @@
 import type { Metadata } from "next";
 import { RelatedLinks, MarketingShell, PageHero, Article, CompareTable, Faq, CtaBand, Yes, ReconcileVisual, Breadcrumb } from "@/components/marketing/kit";
+import { pageMetadata } from "@/lib/seo-pages";
 
 // Pure static content — no per-request data. Prerender at build so these
 // SEO pages are served from the CDN (instant TTFB, no serverless cost).
-import { OG_BASE } from "@/lib/seo";
 export const dynamic = "force-static";
 
-export const metadata: Metadata = {
-  title: "MyFlightbook alternative — modern, multi-regime, import-first",
-  description:
-    "A MyFlightbook alternative for pilots who fly under more than one authority: a faster, modern logbook with multi-regime currency and regulator-layout export that imports your MyFlightbook CSV.",
-  alternates: { canonical: "/myflightbook-alternative" },
-  openGraph: {
-    ...OG_BASE,
-    title: "MyFlightbook alternative — modern, multi-regime, import-first",
-    description: "A faster, modern logbook with multi-regime currency and regulator-layout export that imports your MyFlightbook CSV.",
-    url: "/myflightbook-alternative",
-  },
-};
+export const metadata: Metadata = pageMetadata("/myflightbook-alternative");
 
 export default function MyFlightbookAlternativePage() {
   return (

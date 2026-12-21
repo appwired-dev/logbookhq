@@ -10,6 +10,7 @@
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
+import { SEO_PAGES } from "../lib/seo-pages";
 import {
   EXCLUDED_PREFIXES, NOT_FOUND, PUBLIC_PAGES, PURGE_OPTIONS, RETENTION, SHARE_PAGE, SITE_HOST,
   campaignParams, classifyReferrer, countryCode, deviceClass, isBotUA, isPurgeOption, parseTrafficReport,
@@ -94,10 +95,10 @@ test("route inventory: every page outside /app is public, excluded or the share 
 });
 
 test("route inventory: every sitemap URL is a counted public page", () => {
-  const src = read("app/sitemap.ts");
-  const paths = [...src.matchAll(/\$\{base\}(\/[a-z0-9-]*)/g)].map((m) => m[1]);
-  assert.ok(paths.length >= 10, "sitemap parse found too few URLs");
-  for (const p of ["/", ...paths]) assert.ok((PUBLIC_PAGES as readonly string[]).includes(p), `sitemap ${p} not in PUBLIC_PAGES`);
+  // app/sitemap.ts is generated from SEO_PAGES (lib/seo-pages.ts).
+  const paths = SEO_PAGES.map((p) => p.path);
+  assert.ok(paths.length >= 10, "SEO_PAGES lists too few pages");
+  for (const p of paths) assert.ok((PUBLIC_PAGES as readonly string[]).includes(p), `sitemap ${p} not in PUBLIC_PAGES`);
 });
 
 // ---------------------------------------------------------------------------

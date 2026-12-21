@@ -1,22 +1,11 @@
 import type { Metadata } from "next";
 import { RelatedLinks, MarketingShell, PageHero, Article, Faq, CtaBand, ReconcileVisual, Breadcrumb } from "@/components/marketing/kit";
-import { OG_BASE } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo-pages";
 
 // Pure static content — prerendered at build, served from the CDN.
 export const dynamic = "force-static";
 
-export const metadata: Metadata = {
-  title: "UK CAA pilot logbook — Part-FCL currency, limits & export",
-  description:
-    "A UK CAA pilot logbook that tracks retained Part-FCL recency and ORO.FTL flight-time limits, exports in the standard column layout, and still counts your EASA and FAA time — one logbook for a border-crossing career.",
-  alternates: { canonical: "/uk-caa-pilot-logbook" },
-  openGraph: {
-    ...OG_BASE,
-    title: "UK CAA pilot logbook — Part-FCL currency, limits & export",
-    description: "Tracks retained Part-FCL recency and ORO.FTL limits, exports in the standard column layout, and counts your EASA and FAA time too.",
-    url: "/uk-caa-pilot-logbook",
-  },
-};
+export const metadata: Metadata = pageMetadata("/uk-caa-pilot-logbook");
 
 export default function UkCaaPage() {
   return (

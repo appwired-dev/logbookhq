@@ -1,22 +1,11 @@
 import type { Metadata } from "next";
 import { RelatedLinks, MarketingShell, PageHero, Article, Faq, CtaBand, ReconcileVisual, Breadcrumb } from "@/components/marketing/kit";
-import { OG_BASE } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo-pages";
 
 // Pure static content — prerendered at build, served from the CDN.
 export const dynamic = "force-static";
 
-export const metadata: Metadata = {
-  title: "ICAO pilot logbook — recency, limits & multi-regime export",
-  description:
-    "An ICAO pilot logbook for internationally-flying pilots: a clean Annex 1-style record and a typical reference set of limits, that switches to your actual authority (Transport Canada, FAA, EASA, UK CAA) for the exact rules.",
-  alternates: { canonical: "/icao-pilot-logbook" },
-  openGraph: {
-    ...OG_BASE,
-    title: "ICAO pilot logbook — recency, limits & multi-regime export",
-    description: "A clean ICAO-style record and typical reference limits, that switches to your actual authority (CA/FAA/EASA/UK) for the exact rules.",
-    url: "/icao-pilot-logbook",
-  },
-};
+export const metadata: Metadata = pageMetadata("/icao-pilot-logbook");
 
 export default function IcaoPage() {
   return (

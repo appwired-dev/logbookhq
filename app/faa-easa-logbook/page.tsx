@@ -1,31 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { RelatedLinks, MarketingShell, PageHero, Article, Faq, CtaBand, ReconcileVisual, Breadcrumb } from "@/components/marketing/kit";
+import { pageMetadata } from "@/lib/seo-pages";
 
 // Pure static content — no per-request data. Prerender at build so these
 // SEO pages are served from the CDN (instant TTFB, no serverless cost).
-import { OG_BASE } from "@/lib/seo";
 export const dynamic = "force-static";
 
-export const metadata: Metadata = {
-  title: "FAA + EASA logbook for dual-licensed pilots",
-  description:
-    "Hold an FAA certificate and an EASA licence? Keep one pilot logbook: import once, and track currency and flight-time limits under whichever authority you set — switch between them anytime.",
-  alternates: { canonical: "/faa-easa-logbook" },
-  openGraph: {
-    ...OG_BASE,
-    title: "FAA + EASA logbook for dual-licensed pilots",
-    description: "Hold an FAA certificate and an EASA licence? Keep one pilot logbook: import once, and track currency and flight-time limits under whichever authority you set — switch between them anytime.",
-    url: "/faa-easa-logbook",
-  },
-};
+export const metadata: Metadata = pageMetadata("/faa-easa-logbook");
 
 export default function FaaEasaPage() {
   return (
     <MarketingShell>
       <Breadcrumb name="FAA + EASA logbook" path="/faa-easa-logbook" />
       <PageHero
-        eyebrow="For dual-licensed FAA + EASA pilots"
+        eyebrow="FAA + EASA logbook for dual-licensed pilots"
         title={<>Two rulebooks.<br />One logbook.</>}
         visual={<ReconcileVisual />}
         lede={

@@ -1,30 +1,19 @@
 import type { Metadata } from "next";
 import { RelatedLinks, MarketingShell, PageHero, Article, Faq, CtaBand, ReconcileVisual, Breadcrumb } from "@/components/marketing/kit";
+import { pageMetadata } from "@/lib/seo-pages";
 
 // Pure static content — no per-request data. Prerender at build so these
 // SEO pages are served from the CDN (instant TTFB, no serverless cost).
-import { OG_BASE } from "@/lib/seo";
 export const dynamic = "force-static";
 
-export const metadata: Metadata = {
-  title: "EASA pilot logbook — Part-FCL currency, limits & export",
-  description:
-    "An EASA pilot logbook that tracks Part-FCL recency and ORO.FTL limits, exports in the EASA standard (AMC1 FCL.050) column layout, and still counts your FAA and UK CAA time.",
-  alternates: { canonical: "/easa-pilot-logbook" },
-  openGraph: {
-    ...OG_BASE,
-    title: "EASA pilot logbook — Part-FCL currency, limits & export",
-    description: "Tracks Part-FCL recency and ORO.FTL limits, exports in the EASA standard (AMC1 FCL.050) column layout, and counts your FAA and UK CAA time too.",
-    url: "/easa-pilot-logbook",
-  },
-};
+export const metadata: Metadata = pageMetadata("/easa-pilot-logbook");
 
 export default function EasaPage() {
   return (
     <MarketingShell>
       <Breadcrumb name="EASA pilot logbook" path="/easa-pilot-logbook" />
       <PageHero
-        eyebrow="For pilots flying under EASA"
+        eyebrow="EASA pilot logbook"
         title={<>Fluent<br />in Part-FCL.</>}
         visual={<ReconcileVisual />}
         lede={

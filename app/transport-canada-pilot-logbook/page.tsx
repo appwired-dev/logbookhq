@@ -1,30 +1,19 @@
 import type { Metadata } from "next";
 import { RelatedLinks, MarketingShell, PageHero, Article, Faq, CtaBand, ReconcileVisual, Breadcrumb } from "@/components/marketing/kit";
+import { pageMetadata } from "@/lib/seo-pages";
 
 // Pure static content — no per-request data. Prerender at build so these
 // SEO pages are served from the CDN (instant TTFB, no serverless cost).
-import { OG_BASE } from "@/lib/seo";
 export const dynamic = "force-static";
 
-export const metadata: Metadata = {
-  title: "Transport Canada pilot logbook (CARs currency & limits)",
-  description:
-    "A pilot logbook built for Canadian flying: keep your personal log, track recency under the CARs, and watch your 700-series flight-time limits — and still handle FAA time if you fly N-registered.",
-  alternates: { canonical: "/transport-canada-pilot-logbook" },
-  openGraph: {
-    ...OG_BASE,
-    title: "Transport Canada pilot logbook (CARs currency & limits)",
-    description: "A pilot logbook built for Canadian flying: keep your personal log, track recency under the CARs, and watch your 700-series flight-time limits — and still handle FAA time if you fly N-registered.",
-    url: "/transport-canada-pilot-logbook",
-  },
-};
+export const metadata: Metadata = pageMetadata("/transport-canada-pilot-logbook");
 
 export default function TransportCanadaPage() {
   return (
     <MarketingShell>
       <Breadcrumb name="Transport Canada logbook" path="/transport-canada-pilot-logbook" />
       <PageHero
-        eyebrow="For Canadian pilots"
+        eyebrow="Transport Canada pilot logbook"
         title={<>Built for<br />Canadian flying.</>}
         visual={<ReconcileVisual />}
         lede={
