@@ -80,6 +80,11 @@ test("no rating or review markup anywhere", () => {
   assert.deepEqual(hits, []);
 });
 
+test("no FAQPage markup anywhere", () => {
+  const hits = sources("app").concat(sources("components"), sources("lib")).filter((f) => /FAQPage/.test(read(f)));
+  assert.deepEqual(hits, []);
+});
+
 test("serialises to valid JSON-LD", () => {
   const json = JSON.parse(JSON.stringify({ "@context": "https://schema.org", "@graph": [SOFTWARE_APP_LD] }));
   assert.equal(json["@graph"][0]["@id"], "https://pilotlogbookhq.com/#app");

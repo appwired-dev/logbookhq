@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { RelatedLinks, MarketingShell, PageHero, Article, Faq, CtaBand, ReconcileVisual, Breadcrumb } from "@/components/marketing/kit";
+import { GuideLink } from "@/components/marketing/guide";
 import { pageMetadata } from "@/lib/seo-pages";
 
 // Pure static content — no per-request data. Prerender at build so these
@@ -36,9 +37,10 @@ export default function TransportCanadaPage() {
         <h2>Built around the CARs, not translated into them</h2>
         <ul>
           <li>
-            <strong>Your personal log, kept properly.</strong> The record Transport Canada expects,
-            with your totals added up the way you keep them &mdash; not forced into an FAA column layout.
-            When you need it on paper, export a PDF in the Transport Canada (CAR 401.08) column layout.
+            <strong>Your personal log, totalled your way.</strong> Your flights and totals, not forced
+            into an FAA column layout. Paid plans can export a PDF in a Transport Canada-style column
+            layout. It has no VFR/IFR or FO (co-pilot) time column, and the app has no VFR/IFR field, so
+            note flight conditions in the remarks and check the printout against CAR 401.08.
           </li>
           <li>
             <strong>Recency you can see at a glance.</strong> The takeoffs and landings behind passenger
@@ -96,6 +98,8 @@ export default function TransportCanadaPage() {
           },
         ]}
       />
+
+      <GuideLink id="transportCanada" />
 
       <RelatedLinks
         links={[

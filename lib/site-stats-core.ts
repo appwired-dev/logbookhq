@@ -43,6 +43,11 @@ export const PUBLIC_PAGES = [
   "/faa-easa-logbook",
   "/uk-caa-pilot-logbook",
   "/icao-pilot-logbook",
+  "/guides",
+  "/guides/logging-pic-time",
+  "/guides/transport-canada-logbook-requirements",
+  "/guides/paper-logbook-to-digital",
+  "/guides/airline-application-logbook-totals",
 ] as const;
 
 /** Never counted: the signed-in app, auth and recovery flows, APIs. */

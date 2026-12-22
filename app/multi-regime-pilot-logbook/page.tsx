@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { RelatedLinks, MarketingShell, PageHero, Article, Faq, CtaBand, ReconcileVisual, Breadcrumb } from "@/components/marketing/kit";
+import { GuideLink } from "@/components/marketing/guide";
 import { pageMetadata } from "@/lib/seo-pages";
 
 // Pure static content — no per-request data. Prerender at build so these
@@ -123,6 +124,8 @@ export default function MultiRegimePage() {
           },
         ]}
       />
+
+      <GuideLink id="pic" />
 
       <RelatedLinks
         links={[
