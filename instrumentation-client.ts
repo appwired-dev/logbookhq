@@ -2,6 +2,14 @@
 // page. Captures unhandled errors, unhandled promise rejections, and (with
 // browserTracingIntegration) basic page-load performance traces.
 import * as Sentry from "@sentry/nextjs";
+import { isTransientNetworkNoise } from "@/lib/sentry-network-filter";
+
+let leaving = false;
+if (typeof window !== "undefined") {
+  window.addEventListener("pagehide", () => { leaving = true; });
+  // Restored from the back/forward cache: the page is live again.
+  window.addEventListener("pageshow", () => { leaving = false; });
+}
 
 Sentry.init({
   dsn: process.env.NEXT_PUBLIC_SENTRY_DSN,
@@ -13,6 +21,9 @@ Sentry.init({
   // Web Vitals are still covered by Vercel Analytics. Re-add
   // Sentry.browserTracingIntegration() + tracesSampleRate to restore traces.
   integrations: [],
+  // Drop connection noise only; see lib/sentry-network-filter.ts.
+  beforeSend: (event) =>
+    isTransientNetworkNoise(event, { offline: navigator.onLine === false, leaving }) ? null : event,
 });
 
 // Required so Next.js's client-side navigation transitions get linked to the
